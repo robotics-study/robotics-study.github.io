@@ -13,8 +13,8 @@
   gtag('config', 'G-G74419JHMK');
 </script>
 <title>robotics-study · A subject-by-subject robotics learning archive</title>
-<meta name="description" content="A hands-on robotics learning archive, implemented from textbook concepts to code, visualization, and benchmarks. A subject-by-subject study covering path planning and local control (A*, RRT*, DWA, Pure Pursuit, MPC), multi-agent motion planning (CBS, PIBT), kinematics, dynamics, Kalman filtering and state estimation, and learning-based control.">
-<meta name="keywords" content="robotics, robotics study, path planning, motion planning, multi-agent, multi-agent path finding, MAPF, CBS, PIBT, A*, RRT, RRT*, Dijkstra, BFS, kinematics, dynamics, control, local planning, DWA, Pure Pursuit, MPC, MPPI, SLAM, localization, state estimation, Kalman filter, EKF, reinforcement learning, modern robotics">
+<meta name="description" content="A robotics learning archive where everything is implemented by hand: path planning and local control (A*, RRT*, DWA, Pure Pursuit, MPC), SLAM (EKF, FastSLAM, GraphSLAM), multi-agent motion planning (CBS, PIBT), kinematics, dynamics, Kalman filtering, and reinforcement learning (DQN, PPO, SAC).">
+<meta name="keywords" content="robotics, robotics study, path planning, motion planning, multi-agent, multi-agent path finding, MAPF, CBS, PIBT, A*, RRT, RRT*, Dijkstra, BFS, kinematics, dynamics, control, local planning, DWA, Pure Pursuit, MPC, MPPI, SLAM, localization, state estimation, Kalman filter, EKF, reinforcement learning, DQN, PPO, SAC, Unitree Go2, G1, humanoid, modern robotics">
 <meta name="author" content="robotics-study">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://robotics-study.github.io/en/">
@@ -30,7 +30,7 @@
 <meta property="og:locale" content="en_US">
 <meta property="og:url" content="https://robotics-study.github.io/en/">
 <meta property="og:title" content="robotics-study · A subject-by-subject robotics learning archive">
-<meta property="og:description" content="From path planning and multi-agent systems to kinematics, dynamics, control and perception — robotics implemented hands-on, from textbook concepts to code, visualization, and benchmarks.">
+<meta property="og:description" content="A hands-on robotics learning archive covering path planning, SLAM, multi-agent systems, kinematics, dynamics and reinforcement learning. Each subject comes with derivations, code and visualizations.">
 <meta property="og:locale:alternate" content="ko_KR">
 <meta property="og:image" content="https://robotics-study.github.io/og-image-en.png">
 <meta property="og:image:secure_url" content="https://robotics-study.github.io/og-image-en.png">
@@ -42,7 +42,7 @@
 <!-- Twitter -->
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="robotics-study · A subject-by-subject robotics learning archive">
-<meta name="twitter:description" content="From path planning and multi-agent systems to kinematics, dynamics, control and perception — robotics implemented hands-on, from textbook concepts to code, visualization, and benchmarks.">
+<meta name="twitter:description" content="A hands-on robotics learning archive covering path planning, SLAM, multi-agent systems, kinematics, dynamics and reinforcement learning. Each subject comes with derivations, code and visualizations.">
 <meta name="twitter:image" content="https://robotics-study.github.io/og-image-en.png">
 <meta name="twitter:image:alt" content="robotics-study · A subject-by-subject robotics learning archive">
 
@@ -144,7 +144,7 @@ a:hover{text-decoration:underline}
 .pill.primary:hover{color:#fff}
 
 /* roadmap */
-.cats{display:grid;grid-template-columns:repeat(2,1fr);gap:22px 28px}
+.cats{display:grid;grid-template-columns:repeat(3,1fr);gap:22px 28px}
 .cat h3{font-size:1rem;margin:0 0 12px;display:flex;align-items:center;gap:9px}
 .soon{font-size:.62rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--accent);
   border:1px solid var(--border);border-radius:999px;padding:2px 8px}
@@ -182,7 +182,7 @@ a:hover{text-decoration:underline}
       "@id": "https://robotics-study.github.io/#website",
       "url": "https://robotics-study.github.io/",
       "name": "robotics-study",
-      "description": "From path planning and multi-agent systems to kinematics, dynamics, control and perception — robotics implemented hands-on, from textbook concepts to code, visualization, and benchmarks.",
+      "description": "A hands-on robotics learning archive covering path planning, SLAM, multi-agent systems, kinematics, dynamics and reinforcement learning. Each subject comes with derivations, code and visualizations.",
       "inLanguage": "en",
       "publisher": { "@id": "https://robotics-study.github.io/#organization" }
     },
@@ -213,6 +213,18 @@ a:hover{text-decoration:underline}
           "position": 4,
           "name": "mrmp_introduction — multi-agent motion planning (CBS · PIBT · kinodynamic)",
           "url": "https://robotics-study.github.io/mrmp_introduction/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "name": "slam_basic — localization and mapping (EKF-SLAM · FastSLAM · GraphSLAM · FAST-LIO)",
+          "url": "https://robotics-study.github.io/slam_basic/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 6,
+          "name": "reinforce_learning_basic — reinforcement learning (DQN · PPO · SAC · offline RL · walking Go2 and G1)",
+          "url": "https://robotics-study.github.io/reinforce_learning_basic/"
         }
       ]
     }
@@ -256,7 +268,7 @@ a:hover{text-decoration:underline}
     </span>
     <div class="eyebrow">robotics subjects for study</div>
     <h1>robotics<span class="dim">-study</span></h1>
-    <p class="sub">Learning robotics <b>from path planning and multi-agent systems to kinematics, dynamics, control and perception</b> by implementing it hands-on.</p>
+    <p class="sub">Learning robotics by implementing it: <b>path planning, SLAM, multi-agent systems, kinematics, dynamics and reinforcement learning</b>.</p>
     <div class="btns">
       <a class="btn btn-primary" href="#tracks">Browse subjects ↓</a>
       <a class="btn btn-ghost" href="https://github.com/orgs/robotics-study/repositories">See all on GitHub</a>
@@ -296,7 +308,7 @@ a:hover{text-decoration:underline}
           <span class="status"><span class="dot"></span>active</span>
           <svg width="200" height="130" viewBox="0 0 200 130" fill="none" aria-hidden="true">
             <g stroke="url(#lg)" stroke-width="4" fill="none" stroke-linecap="round">
-              <line x1="70" y1="104" x2="70" y2="58"/>
+              <line x1="70" y1="104" x2="70.1" y2="58"/>
               <line x1="70" y1="58" x2="112" y2="40"/>
               <line x1="112" y1="40" x2="150" y2="62"/>
             </g>
@@ -365,6 +377,54 @@ a:hover{text-decoration:underline}
         </div>
       </article>
 
+      <article class="card">
+        <div class="head">
+          <span class="status"><span class="dot"></span>active</span>
+          <svg width="200" height="130" viewBox="0 0 200 130" fill="none" aria-hidden="true">
+            <g fill="url(#lg)" opacity="0.4"><circle cx="50" cy="28" r="3"/><circle cx="74" cy="22" r="3"/><circle cx="98" cy="24" r="3"/><circle cx="122" cy="22" r="3"/><circle cx="148" cy="30" r="3"/><circle cx="154" cy="54" r="3"/><circle cx="150" cy="78" r="3"/></g>
+            <g stroke="url(#lg)" stroke-width="2" opacity="0.45" stroke-dasharray="4 5"><path d="M84 74 L74 22"/><path d="M84 74 L122 22"/><path d="M120 62 L154 54"/></g>
+            <path d="M52 104 L84 74 L120 62" stroke="url(#lg)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="52" cy="104" r="7" fill="var(--surface-2)" stroke="url(#lg)" stroke-width="3"/>
+            <circle cx="84" cy="74" r="6" fill="var(--surface-2)" stroke="url(#lg)" stroke-width="3"/>
+            <circle cx="120" cy="62" r="8" fill="url(#lg)"/>
+          </svg>
+        </div>
+        <div class="body">
+          <h3><a href="https://github.com/robotics-study/slam_basic">slam_basic</a></h3>
+          <p><b>SLAM</b>: a robot builds a map while estimating where it is on it. Particle filters and grid maps, scan registration (ICP · NDT), EKF-SLAM · FastSLAM · GMapping · FAST-LIO, and the graph-based GraphSLAM and Cartographer, in C++ and Python.</p>
+          <div class="stack"><span class="tag">C++</span><span class="tag">Python</span><span class="tag">SLAM</span><span class="tag">state estimation</span></div>
+          <div class="links">
+            <a class="pill primary" href="https://robotics-study.github.io/slam_basic/?lang=en">📖 Docs</a>
+            <a class="pill" href="https://github.com/robotics-study/slam_basic">GitHub</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="head">
+          <span class="status"><span class="dot"></span>active</span>
+          <svg width="200" height="130" viewBox="0 0 200 130" fill="none" aria-hidden="true">
+            <rect x="46" y="107" width="112" height="3" rx="1.5" fill="url(#lg)" opacity="0.4"/>
+            <g stroke="url(#lg)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M72 62 L60 84 L70 106"/><path d="M126 62 L114 84 L124 106"/>
+              <path opacity="0.5" d="M78 62 L84 84 L92 106"/><path opacity="0.5" d="M132 62 L140 84 L148 106"/>
+            </g>
+            <rect x="61" y="50" width="78" height="15" rx="7" fill="url(#lg)"/>
+            <circle cx="147" cy="50" r="8" fill="url(#lg)"/>
+            <path d="M62 34 C 84 14, 116 14, 136 30" stroke="url(#lg)" stroke-width="3" stroke-linecap="round" opacity="0.6"/><path d="M138 20 L138 32 L126 32" stroke="url(#lg)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.6"/>
+          </svg>
+        </div>
+        <div class="body">
+          <h3><a href="https://github.com/robotics-study/reinforce_learning_basic">reinforce_learning_basic</a></h3>
+          <p><b>Reinforcement learning</b>: Q-learning, DQN, PPO, SAC, model-based and offline RL, and RLHF, trained live in the browser. A Go2 learns to walk in 3D, and a G1 humanoid can be steered and pushed.</p>
+          <div class="stack"><span class="tag">Python</span><span class="tag">TypeScript</span><span class="tag">RL</span><span class="tag">Go2 · G1</span></div>
+          <div class="links">
+            <a class="pill primary" href="https://robotics-study.github.io/reinforce_learning_basic/?lang=en">📖 Docs</a>
+            <a class="pill" href="https://github.com/robotics-study/reinforce_learning_basic">GitHub</a>
+          </div>
+        </div>
+      </article>
+
     </div>
   </section>
 
@@ -379,16 +439,12 @@ a:hover{text-decoration:underline}
         <div class="chips"><span>PID</span><span>LQR</span></div>
       </div>
       <div class="cat">
-        <h3>Perception &amp; state estimation <span class="soon">soon</span></h3>
-        <div class="chips"><span>SLAM</span><span>UKF</span><span>Point cloud</span><span>Localization</span></div>
+        <h3>State estimation <span class="soon">soon</span></h3>
+        <div class="chips"><span>UKF</span></div>
       </div>
       <div class="cat">
         <h3>Swarm <span class="soon">soon</span></h3>
         <div class="chips"><span>Swarm</span></div>
-      </div>
-      <div class="cat">
-        <h3>Learning-based <span class="soon">soon</span></h3>
-        <div class="chips"><span>RL for control</span><span>Imitation learning</span></div>
       </div>
     </div>
   </section>
@@ -399,7 +455,7 @@ a:hover{text-decoration:underline}
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 19V11h8V5h8" stroke="url(#lg)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="4" cy="19" r="2.6" fill="url(#lg)"/><circle cx="20" cy="5" r="2.6" fill="url(#lg)"/></svg>
     robotics-study
   </div>
-  <p>robotics subjects for study · from path planning and multi-agent systems to kinematics, dynamics, control and perception — a robotics archive learned by implementing each subject hands-on</p>
+  <p>robotics subjects for study · path planning, SLAM, multi-agent systems, kinematics, dynamics and reinforcement learning, each implemented by hand</p>
   <p class="copyright">© 2026 robotics-study. All rights reserved.</p>
 </footer>
 </body>

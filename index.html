@@ -13,8 +13,8 @@
   gtag('config', 'G-G74419JHMK');
 </script>
 <title>robotics-study · 로봇공학 주제별 학습 아카이브</title>
-<meta name="description" content="로봇공학을 교과서 개념부터 코드·시각화·벤치마크까지 직접 구현하며 공부하는 아카이브. 경로 계획과 국소 제어(A*·RRT*·DWA·Pure Pursuit·MPC), 다개체 모션 플래닝(CBS·PIBT), 기구학·동역학, 칼만 필터·상태 추정, 학습 기반 제어까지 주제별 스터디.">
-<meta name="keywords" content="로봇공학, 로보틱스, robotics, 로봇 스터디, path planning, motion planning, 경로 계획, A*, RRT, RRT*, Dijkstra, BFS, multi-agent, 다개체, MAPF, CBS, PIBT, kinematics, dynamics, 기구학, 동역학, control, 제어, local planning, DWA, Pure Pursuit, MPC, MPPI, SLAM, localization, 상태 추정, Kalman filter, EKF, state estimation, reinforcement learning, modern robotics">
+<meta name="description" content="로봇공학을 직접 구현하며 공부하는 아카이브. 경로 계획과 국소 제어(A*·RRT*·DWA·Pure Pursuit·MPC), SLAM(EKF·FastSLAM·GraphSLAM), 다개체 모션 플래닝(CBS·PIBT), 기구학·동역학, 칼만 필터, 강화학습(DQN·PPO·SAC)을 주제별로 다룬다.">
+<meta name="keywords" content="로봇공학, 로보틱스, robotics, 로봇 스터디, path planning, motion planning, 경로 계획, A*, RRT, RRT*, Dijkstra, BFS, multi-agent, 다개체, MAPF, CBS, PIBT, kinematics, dynamics, 기구학, 동역학, control, 제어, local planning, DWA, Pure Pursuit, MPC, MPPI, SLAM, localization, 상태 추정, Kalman filter, EKF, state estimation, reinforcement learning, 강화학습, DQN, PPO, SAC, Unitree Go2, G1, humanoid, modern robotics">
 <meta name="author" content="robotics-study">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="naver-site-verification" content="52636751a0a09de68bb7dd375f4e5a6721bf6fe4" />
@@ -31,7 +31,7 @@
 <meta property="og:locale" content="ko_KR">
 <meta property="og:url" content="https://robotics-study.github.io/">
 <meta property="og:title" content="robotics-study · 로봇공학 주제별 학습 아카이브">
-<meta property="og:description" content="경로 계획·다개체·기구학·동역학·제어·인지까지, 로봇공학을 교과서 개념부터 코드·시각화·벤치마크로 직접 구현하며 공부하는 아카이브.">
+<meta property="og:description" content="경로 계획, SLAM, 다개체 시스템, 기구학, 동역학, 강화학습을 직접 구현하며 공부하는 로봇공학 아카이브. 주제마다 수식 유도와 코드, 시각화를 함께 둔다.">
 <meta property="og:locale:alternate" content="en_US">
 <meta property="og:image" content="https://robotics-study.github.io/og-image.png">
 <meta property="og:image:secure_url" content="https://robotics-study.github.io/og-image.png">
@@ -43,7 +43,7 @@
 <!-- Twitter -->
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="robotics-study · 로봇공학 주제별 학습 아카이브">
-<meta name="twitter:description" content="경로 계획·다개체·기구학·동역학·제어·인지까지, 로봇공학을 교과서 개념부터 코드·시각화·벤치마크로 직접 구현하며 공부하는 아카이브.">
+<meta name="twitter:description" content="경로 계획, SLAM, 다개체 시스템, 기구학, 동역학, 강화학습을 직접 구현하며 공부하는 로봇공학 아카이브. 주제마다 수식 유도와 코드, 시각화를 함께 둔다.">
 <meta name="twitter:image" content="https://robotics-study.github.io/og-image.png">
 <meta name="twitter:image:alt" content="robotics-study · 로봇공학 주제별 학습 아카이브">
 
@@ -145,7 +145,7 @@ a:hover{text-decoration:underline}
 .pill.primary:hover{color:#fff}
 
 /* roadmap */
-.cats{display:grid;grid-template-columns:repeat(2,1fr);gap:22px 28px}
+.cats{display:grid;grid-template-columns:repeat(3,1fr);gap:22px 28px}
 .cat h3{font-size:1rem;margin:0 0 12px;display:flex;align-items:center;gap:9px}
 .soon{font-size:.62rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--accent);
   border:1px solid var(--border);border-radius:999px;padding:2px 8px}
@@ -183,7 +183,7 @@ a:hover{text-decoration:underline}
       "@id": "https://robotics-study.github.io/#website",
       "url": "https://robotics-study.github.io/",
       "name": "robotics-study",
-      "description": "경로 계획·다개체·기구학·동역학·제어·인지까지, 로봇공학을 교과서 개념부터 코드·시각화·벤치마크로 직접 구현하며 공부하는 아카이브.",
+      "description": "경로 계획, SLAM, 다개체 시스템, 기구학, 동역학, 강화학습을 직접 구현하며 공부하는 로봇공학 아카이브. 주제마다 수식 유도와 코드, 시각화를 함께 둔다.",
       "inLanguage": "ko",
       "publisher": { "@id": "https://robotics-study.github.io/#organization" }
     },
@@ -214,6 +214,18 @@ a:hover{text-decoration:underline}
           "position": 4,
           "name": "mrmp_introduction — 다개체 모션 플래닝 (CBS · PIBT · kinodynamic)",
           "url": "https://robotics-study.github.io/mrmp_introduction/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "name": "slam_basic — 위치 추정과 지도 작성 (EKF-SLAM · FastSLAM · GraphSLAM · FAST-LIO)",
+          "url": "https://robotics-study.github.io/slam_basic/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 6,
+          "name": "reinforce_learning_basic — 강화학습 (DQN · PPO · SAC · offline RL · Go2, G1 보행)",
+          "url": "https://robotics-study.github.io/reinforce_learning_basic/"
         }
       ]
     }
@@ -257,7 +269,7 @@ a:hover{text-decoration:underline}
     </span>
     <div class="eyebrow">robotics subjects for study</div>
     <h1>robotics<span class="dim">-study</span></h1>
-    <p class="sub"><b>경로 계획부터 다개체·기구학·동역학·제어·인지까지</b>, 로봇공학을 직접 구현하며 공부합니다.</p>
+    <p class="sub"><b>경로 계획, SLAM, 다개체, 기구학, 동역학, 강화학습</b>을 직접 구현하며 공부합니다.</p>
     <div class="btns">
       <a class="btn btn-primary" href="#tracks">주제 둘러보기 ↓</a>
       <a class="btn btn-ghost" href="https://github.com/orgs/robotics-study/repositories">GitHub에서 모두 보기</a>
@@ -297,7 +309,7 @@ a:hover{text-decoration:underline}
           <span class="status"><span class="dot"></span>active</span>
           <svg width="200" height="130" viewBox="0 0 200 130" fill="none" aria-hidden="true">
             <g stroke="url(#lg)" stroke-width="4" fill="none" stroke-linecap="round">
-              <line x1="70" y1="104" x2="70" y2="58"/>
+              <line x1="70" y1="104" x2="70.1" y2="58"/>
               <line x1="70" y1="58" x2="112" y2="40"/>
               <line x1="112" y1="40" x2="150" y2="62"/>
             </g>
@@ -366,6 +378,54 @@ a:hover{text-decoration:underline}
         </div>
       </article>
 
+      <article class="card">
+        <div class="head">
+          <span class="status"><span class="dot"></span>active</span>
+          <svg width="200" height="130" viewBox="0 0 200 130" fill="none" aria-hidden="true">
+            <g fill="url(#lg)" opacity="0.4"><circle cx="50" cy="28" r="3"/><circle cx="74" cy="22" r="3"/><circle cx="98" cy="24" r="3"/><circle cx="122" cy="22" r="3"/><circle cx="148" cy="30" r="3"/><circle cx="154" cy="54" r="3"/><circle cx="150" cy="78" r="3"/></g>
+            <g stroke="url(#lg)" stroke-width="2" opacity="0.45" stroke-dasharray="4 5"><path d="M84 74 L74 22"/><path d="M84 74 L122 22"/><path d="M120 62 L154 54"/></g>
+            <path d="M52 104 L84 74 L120 62" stroke="url(#lg)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="52" cy="104" r="7" fill="var(--surface-2)" stroke="url(#lg)" stroke-width="3"/>
+            <circle cx="84" cy="74" r="6" fill="var(--surface-2)" stroke="url(#lg)" stroke-width="3"/>
+            <circle cx="120" cy="62" r="8" fill="url(#lg)"/>
+          </svg>
+        </div>
+        <div class="body">
+          <h3><a href="https://github.com/robotics-study/slam_basic">slam_basic</a></h3>
+          <p>로봇이 자기 위치를 추정하며 지도를 만드는 <b>SLAM</b>. 파티클 필터와 격자 지도, 스캔 정합(ICP · NDT), EKF-SLAM · FastSLAM · GMapping · FAST-LIO, 그래프 기반 GraphSLAM · Cartographer를 C++과 Python으로 구현합니다.</p>
+          <div class="stack"><span class="tag">C++</span><span class="tag">Python</span><span class="tag">SLAM</span><span class="tag">state estimation</span></div>
+          <div class="links">
+            <a class="pill primary" href="https://robotics-study.github.io/slam_basic/?lang=ko">📖 문서</a>
+            <a class="pill" href="https://github.com/robotics-study/slam_basic">GitHub</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="head">
+          <span class="status"><span class="dot"></span>active</span>
+          <svg width="200" height="130" viewBox="0 0 200 130" fill="none" aria-hidden="true">
+            <rect x="46" y="107" width="112" height="3" rx="1.5" fill="url(#lg)" opacity="0.4"/>
+            <g stroke="url(#lg)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M72 62 L60 84 L70 106"/><path d="M126 62 L114 84 L124 106"/>
+              <path opacity="0.5" d="M78 62 L84 84 L92 106"/><path opacity="0.5" d="M132 62 L140 84 L148 106"/>
+            </g>
+            <rect x="61" y="50" width="78" height="15" rx="7" fill="url(#lg)"/>
+            <circle cx="147" cy="50" r="8" fill="url(#lg)"/>
+            <path d="M62 34 C 84 14, 116 14, 136 30" stroke="url(#lg)" stroke-width="3" stroke-linecap="round" opacity="0.6"/><path d="M138 20 L138 32 L126 32" stroke="url(#lg)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.6"/>
+          </svg>
+        </div>
+        <div class="body">
+          <h3><a href="https://github.com/robotics-study/reinforce_learning_basic">reinforce_learning_basic</a></h3>
+          <p>시행착오로 배우는 <b>강화학습</b>. Q-learning · DQN · PPO · SAC와 model-based, offline RL, RLHF를 구현하고 브라우저에서 바로 학습시킵니다. 3D로 Go2가 걷기를 배우고, G1 휴머노이드를 밀어 볼 수 있습니다.</p>
+          <div class="stack"><span class="tag">Python</span><span class="tag">TypeScript</span><span class="tag">RL</span><span class="tag">Go2 · G1</span></div>
+          <div class="links">
+            <a class="pill primary" href="https://robotics-study.github.io/reinforce_learning_basic/?lang=ko">📖 문서</a>
+            <a class="pill" href="https://github.com/robotics-study/reinforce_learning_basic">GitHub</a>
+          </div>
+        </div>
+      </article>
+
     </div>
   </section>
 
@@ -380,16 +440,12 @@ a:hover{text-decoration:underline}
         <div class="chips"><span>PID</span><span>LQR</span></div>
       </div>
       <div class="cat">
-        <h3>인지와 상태 추정 <span class="soon">soon</span></h3>
-        <div class="chips"><span>SLAM</span><span>UKF</span><span>Point cloud</span><span>Localization</span></div>
+        <h3>상태 추정 <span class="soon">soon</span></h3>
+        <div class="chips"><span>UKF</span></div>
       </div>
       <div class="cat">
         <h3>군집 <span class="soon">soon</span></h3>
         <div class="chips"><span>Swarm</span></div>
-      </div>
-      <div class="cat">
-        <h3>학습 기반 <span class="soon">soon</span></h3>
-        <div class="chips"><span>RL for control</span><span>Imitation learning</span></div>
       </div>
     </div>
   </section>
@@ -400,7 +456,7 @@ a:hover{text-decoration:underline}
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 19V11h8V5h8" stroke="url(#lg)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="4" cy="19" r="2.6" fill="url(#lg)"/><circle cx="20" cy="5" r="2.6" fill="url(#lg)"/></svg>
     robotics-study
   </div>
-  <p>robotics subjects for study · 경로 계획·다개체·기구학·동역학·제어·인지까지 주제별로 직접 구현하며 배우는 로봇공학 아카이브</p>
+  <p>robotics subjects for study · 경로 계획, SLAM, 다개체, 기구학, 동역학, 강화학습을 직접 구현하며 배우는 로봇공학 아카이브</p>
   <p class="copyright">© 2026 robotics-study. All rights reserved.</p>
 </footer>
 </body>
