@@ -13,7 +13,7 @@
   gtag('config', 'G-G74419JHMK');
 </script>
 <title>robotics-study · A subject-by-subject robotics learning archive</title>
-<meta name="description" content="A robotics learning archive where everything is implemented by hand: path planning and local control (A*, RRT*, DWA, Pure Pursuit, MPC), SLAM (EKF, FastSLAM, GraphSLAM), multi-agent motion planning (CBS, PIBT), kinematics, dynamics, Kalman filtering, and reinforcement learning (DQN, PPO, SAC).">
+<meta name="description" content="A robotics learning archive where everything is implemented by hand: path planning and local control (A*, RRT*, DWA, Pure Pursuit, MPC), SLAM (MCL, ICP, NDT, EKF-SLAM), multi-agent motion planning (CBS, PIBT), kinematics, dynamics, Kalman filtering, and reinforcement learning (DQN, PPO, SAC).">
 <meta name="keywords" content="robotics, robotics study, path planning, motion planning, multi-agent, multi-agent path finding, MAPF, CBS, PIBT, A*, RRT, RRT*, Dijkstra, BFS, kinematics, dynamics, control, local planning, DWA, Pure Pursuit, MPC, MPPI, SLAM, localization, state estimation, Kalman filter, EKF, reinforcement learning, DQN, PPO, SAC, Unitree Go2, G1, humanoid, modern robotics">
 <meta name="author" content="robotics-study">
 <meta name="robots" content="index, follow, max-image-preview:large">
@@ -217,7 +217,7 @@ a:hover{text-decoration:underline}
         {
           "@type": "ListItem",
           "position": 5,
-          "name": "slam_basic — localization and mapping (EKF-SLAM · FastSLAM · GraphSLAM · FAST-LIO)",
+          "name": "slam_basic — localization and mapping (MCL · ICP · NDT · EKF-SLAM)",
           "url": "https://robotics-study.github.io/slam_basic/"
         },
         {
@@ -391,7 +391,7 @@ a:hover{text-decoration:underline}
         </div>
         <div class="body">
           <h3><a href="https://github.com/robotics-study/slam_basic">slam_basic</a></h3>
-          <p><b>SLAM</b>: a robot builds a map while estimating where it is on it. Particle filters and grid maps, scan registration (ICP · NDT), EKF-SLAM · FastSLAM · GMapping · FAST-LIO, and the graph-based GraphSLAM and Cartographer, in C++ and Python.</p>
+          <p><b>SLAM</b>: a robot builds a map while estimating where it is on it. Histogram and particle filters, MCL, grid maps, scan registration (ICP · NDT), DBSCAN and EKF-SLAM, written in C++ and Python and run live in the browser.</p>
           <div class="stack"><span class="tag">C++</span><span class="tag">Python</span><span class="tag">SLAM</span><span class="tag">state estimation</span></div>
           <div class="links">
             <a class="pill primary" href="https://robotics-study.github.io/slam_basic/?lang=en">📖 Docs</a>
@@ -439,8 +439,8 @@ a:hover{text-decoration:underline}
         <div class="chips"><span>PID</span><span>LQR</span></div>
       </div>
       <div class="cat">
-        <h3>State estimation <span class="soon">soon</span></h3>
-        <div class="chips"><span>UKF</span></div>
+        <h3>SLAM &amp; state estimation <span class="soon">soon</span></h3>
+        <div class="chips"><span>UKF</span><span>FastSLAM</span><span>FAST-LIO</span><span>GraphSLAM</span></div>
       </div>
       <div class="cat">
         <h3>Swarm <span class="soon">soon</span></h3>
