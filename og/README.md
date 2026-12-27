@@ -36,3 +36,14 @@ CHROME="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 - 부제: 30px, 줄높이 1.5, `#94a3b8`
 - 칩: 모노 볼드 19px — 기존 카드의 22px에서 칩이 5개로 늘어 콘텐츠 폭(1020px)에
   맞추려 축소했습니다. 패딩 9×17px, 갭 15px
+
+## 학습 사이트 카드
+각 학습 사이트의 `document/public/og-image.png`는 `site.html?<저장소 이름>`을 같은 크기로 렌더한 것입니다.
+문구는 `site.js`, 데모 화면은 `shots/<저장소 이름>.png`에 있습니다.
+
+```sh
+"$CHROME" --headless=new --disable-gpu --hide-scrollbars \
+  --force-device-scale-factor=1 --window-size=1200,630 \
+  --virtual-time-budget=8000 \
+  --screenshot=og-image.png "file://$(pwd)/site.html?slam_basic"
+```
